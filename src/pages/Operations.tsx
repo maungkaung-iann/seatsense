@@ -1,4 +1,5 @@
 import {
+Bell,
 ChevronRight
 } from "lucide-react";
 import { useState } from "react";
@@ -21,7 +22,7 @@ export function Notifications({ base }: { base: string }) {
       {d.notices.length === 0 && <p>通知はありません。</p>}
       {d.notices.map((n) => (
         <button
-          className="row"
+          className="row notice" data-read={n.read}
           key={n.id}
           onClick={async () => {
             await change((data) => {
@@ -32,6 +33,7 @@ export function Notifications({ base }: { base: string }) {
               nav(base + "/table/" + n.table);
           }}
         >
+          <Bell size={18} />
           <div>
             <b>
               {n.table}　{n.type}

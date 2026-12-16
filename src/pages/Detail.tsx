@@ -1,6 +1,10 @@
 import {
 ChevronLeft,
-ChevronRight
+ChevronRight,
+CircleCheck,
+Square,
+LightbulbOff,
+Lightbulb
 } from "lucide-react";
 import { useEffect,useRef,useState } from "react";
 import {
@@ -33,6 +37,7 @@ export function Detail({ base, user }: { base: string; user: Account }) {
     if (action !== null) dialog.current?.showModal();
   }, [action]);
   if (!t) return <Navigate to={base} />;
+  const icons = [CircleCheck, Square, LightbulbOff, Lightbulb];
   return (
     <main className="detail shell">
       <Link className="back" to={base}>
@@ -48,8 +53,6 @@ export function Detail({ base, user }: { base: string; user: Account }) {
           <TableTile t={t} />
         </div>
         {[
-          ["テーブル番号", id],
-          ["現在の状態", t.occupancy_status],
           [
             "離席時間",
             t.absence_started_at === null
@@ -73,12 +76,14 @@ export function Detail({ base, user }: { base: string; user: Account }) {
         )}
       </div>
       <div className="panel controls">
-        {[0, 1, t.manual_override ? 3 : 2].map((i) => (
-          <button key={i} onClick={() => set(i)}>
+        {[0, 1, t.manual_override ? 3 : 2].map((i) => {
+          const Icon = icons[i];
+          return <button key={i} onClick={() => set(i)}>
+            <Icon size={18} />
             {actions[i]}
             <ChevronRight size={17} />
-          </button>
-        ))}
+          </button>;
+        })}
       </div>
       <dialog ref={dialog} onCancel={() => set(null)} aria-labelledby="confirm">
         <h2 id="confirm">確認</h2>

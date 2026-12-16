@@ -12,6 +12,7 @@ import { Screen } from "./layouts/Screen";
 import "./style.css";
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
+    <aside className="demo-note">デモ用の架空データ · AI検知・カメラ・ランプは模擬動作 · 同期は同じブラウザのタブ間のみ</aside>
     <Routes>
       <Route path="/login" element={<Login />} />
       {["dashboard", "handy"].map((b) => (

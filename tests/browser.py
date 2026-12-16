@@ -20,7 +20,10 @@ with sync_playwright() as pw:
  go(h,'/dashboard/cameras');assert h.url.endswith('/dashboard');go(h,'/developer/simulation');assert '/developer' not in h.url
  go(h,'/handy/settings');h.get_by_text('ログアウト',exact=True).click();assert h.url.endswith('/login')
  login(h,'dev');go(h,'/developer/simulation');shot(h,'simulation')
- for width,height in [(320,700),(390,844),(768,1024),(1024,768),(1280,900)]:
+ for width,height in [(320,568),(375,667),(390,844),(430,932),(768,1024),(1024,768),(1280,800),(1440,900),(1920,1080)]:
   p.set_viewport_size({'width':width,'height':height});go(p,'/handy' if width<600 else '/dashboard');assert p.evaluate('document.documentElement.scrollWidth <= innerWidth');assert p.locator('.tile').count()==12
+  if width < 600:
+   assert p.locator('nav a').count() == 4
+   assert p.locator('.tile').evaluate_all("tiles => tiles.every(t => t.offsetWidth >= 44 && t.offsetHeight >= 44)")
   if width==768:shot(p,'tablet')
- print('PASS login/logout, route guards, map, cancel, confirm, tab synchronization, notifications, history and five viewport checks')
+ print('PASS login/logout, route guards, map, cancel, confirm, tab synchronization, notifications, history and nine viewport checks')

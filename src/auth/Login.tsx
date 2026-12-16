@@ -1,7 +1,6 @@
 import {
 Eye,
-EyeOff,
-KeyRound
+EyeOff
 } from "lucide-react";
 import { useState } from "react";
 import {
@@ -35,7 +34,6 @@ export function Login() {
           nav(loc.state?.from || home(), { replace: true });
         }}
       >
-        <KeyRound size={30} />
         <h1>ログイン</h1>
         <label>
           スタッフID
@@ -53,6 +51,7 @@ export function Login() {
             <button
               type="button"
               aria-label="パスワードの表示切替"
+              aria-pressed={show}
               onClick={() => set(!show)}
             >
               {show ? <EyeOff /> : <Eye />}

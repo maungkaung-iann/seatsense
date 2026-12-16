@@ -3,9 +3,7 @@ Bell,
 Camera,
 Grid2X2,
 History,
-Monitor,
-Settings,
-Smartphone
+Settings
 } from "lucide-react";
 import {
 Link,
@@ -49,10 +47,6 @@ export function Screen() {
     <div className={handy ? "handy" : "dashboard"}>
       <header>
         <div className="shell">
-          <span className="identity">
-            {handy ? <Smartphone /> : <Monitor />}
-            {handy ? "スタッフ端末" : "フロア管理"}
-          </span>
           <nav aria-label="画面切替">
             {items.map(([k, label, Icon]) => (
               <Link
@@ -70,9 +64,9 @@ export function Screen() {
               </Link>
             ))}
           </nav>
-          <span className="account">
+          <Link className="account" to={base + "/settings"}>
             {user.admin ? "管理者" : "スタッフ"} · {user.id}
-          </span>
+          </Link>
         </div>
       </header>
       <main className="shell">

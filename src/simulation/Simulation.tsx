@@ -1,3 +1,4 @@
+import { resetHotelDemo } from "./hotelDemo";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -15,8 +16,9 @@ import { change,useData } from "../store";
 
 export function Simulation() {
   const d = useData(),
-    [id, set] = useState("A07"),
+    [id, setId] = useState("A07"),
     table = d.tables.find((t) => t.table_id === id) ?? d.tables[0];
+  const [feedback, setFeedback] = useState("");
   const run = (fn: (data: Data, t: Table) => void) =>
     change((data) => {
       const t = data.tables.find((x) => x.table_id === table.table_id);
@@ -26,10 +28,21 @@ export function Simulation() {
     <main className="shell">
       <Link to="/dashboard">‹ フロア</Link>
       <h1>動作シミュレーション</h1>
+      <section className="panel">
+        <h2>ホテル朝食デモ</h2>
+        <p>架空の朝食会場を再現します。A05 は一時離席、A07 は退席確認待ち、入口側のカメラ C03 は模擬切断中です。</p>
+        <button onClick={async () => {
+          if (!window.confirm("全タブの卓配置・通知・履歴を朝食デモの初期状態に戻しますか？")) return;
+          await change(resetHotelDemo);
+          setId("A07");
+          setFeedback("朝食デモを準備しました。");
+        }}>朝食デモを開始・リセット</button>
+        <p role="status">{feedback}</p>
+      </section>
       <section className="panel simulator">
         <label>
           対象テーブル
-          <select value={table.table_id} onChange={(e) => set(e.target.value)}>
+          <select value={table.table_id} onChange={(e) => setId(e.target.value)}>
             {d.tables.map((t) => (
               <option key={t.table_id}>{t.table_id}</option>
             ))}

@@ -9,7 +9,8 @@ export function TableTile({ t }: { t: Table }) {
   return (
     <>
       <b>{t.table_id}</b>
-      <span>{t.detection_pending ? "検知確認中" : t.occupancy_status}</span>
+      <span>{t.occupancy_status}</span>
+      {t.detection_pending && <small>検知確認中</small>}
       {(!t.detection_available || t.manual_override) && (
         <small>
           {t.manual_override ? (

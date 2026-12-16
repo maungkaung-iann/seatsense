@@ -6,6 +6,7 @@ TriangleAlert
 import {
 Link
 } from "react-router-dom";
+import { date } from "../format";
 import { TableTile } from "../components/TableTile";
 import {
 assignable,
@@ -104,7 +105,8 @@ export function Floor({
             >
               <TriangleAlert size={18} />
               <b>{n.table}</b>
-              {n.type}
+              <span>{n.type}</span>
+              <time>{date(n.time)}</time>
               <ChevronRight size={16} />
             </Link>
           ))}
